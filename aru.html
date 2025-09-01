@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>চিঠি দিবস — তোমার জন্য BOU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bangla:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg1:#FFD1DC;--bg2:#FFC6A8;--accent:#ff5470;--muted:#6b6b6b}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Noto Sans Bangla',sans-serif;min-height:100vh;background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;padding:12px}
+    .card{width:100%;max-width:500px;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,0.15);overflow:hidden;position:relative;transition:transform .6s ease;}
+    header{padding:24px 20px 12px;display:flex;gap:16px;align-items:center}
+    .heart{width:72px;height:72px;flex:0 0 72px;background:radial-gradient(circle at 30% 30%,#fff6,transparent 30%),linear-gradient(135deg,#ff6b8a,#ffb199);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 15px rgba(255,84,112,0.25)}
+    .heart svg{width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.08))}
+    h1{margin:0;font-size:24px;color:var(--accent)}
+    p.lead{margin-top:4px;color:var(--muted);font-size:14px}
+    main{display:grid;grid-template-columns:1fr;gap:20px;padding:16px 20px 20px}
+    .letter{background:linear-gradient(180deg,rgba(255,255,255,0.98),#fff);padding:20px;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);min-height:220px}
+    .typewriter{font-size:16px;line-height:1.6;color:#333;min-height:180px;white-space:pre-line;transition:all 0.3s ease;}
+    .signature{margin-top:14px;text-align:right;font-weight:700;color:var(--accent);transition:all 0.3s ease;}
+    aside{padding:16px;border-radius:12px;background:linear-gradient(180deg,#fff,#fffefc);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all 0.3s ease;}
+    .photo{width:120px;height:120px;border-radius:50%;display:inline-grid;place-items:center;font-size:36px;background:linear-gradient(135deg,#fff1,#fff3);border:5px solid rgba(255,255,255,0.6);transition:all 0.4s ease;}
+    .wife-name{margin-top:10px;font-weight:700;font-size:18px;text-align:center;transition:all 0.3s ease;}
+    .small{margin-top:6px;color:var(--muted);text-align:center;font-size:12px;}
+    .btns{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .btn{padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font-weight:700;font-size:14px;transition:all 0.3s ease;}
+    .btn.pulse{background:linear-gradient(90deg,var(--accent),#ff8a66);color:white;box-shadow:0 6px 15px rgba(255,84,112,0.18);}
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid rgba(255,84,112,0.18);}
+    footer{padding:14px 20px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.02));text-align:center;color:var(--muted);font-size:12px}
+    audio{position:absolute;bottom:10px;right:10px;width:160px;z-index:1;border-radius:12px;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="heart" aria-hidden>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20s-7.333-4.667-9.333-7.333C-0.333 7.333 6 2.667 12 7c6-4.333 12.333 0.333 9.333 5.667C19.333 15.333 12 20 12 20z" fill="white" opacity="0.18"/><path d="M12 21s-7-4.5-9-7.5C0 7 6 2 12 7c6-5 12 0 9 6.5C22 16.5 12 21 12 21z" fill="white" opacity="0.08"/><path d="M12.07 4.93c1.82-1.82 4.77-1.82 6.6 0 1.83 1.82 1.83 4.77 0 6.6L12 18.2 5.33 11.53c-1.82-1.83-1.82-4.78 0-6.6 1.83-1.82 4.78-1.82 6.6 0L12.07 4.93z" fill="white"/></svg>
+      </div>
+      <div>
+        <h1>চিঠি দিবস — তোমার জন্য BOU</h1>
+        <p class="lead">আমাদের অতীত থেকে ভবিষ্যতের প্রতিশ্রুতি পর্যন্ত কিছু কথা।</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="letter">
+        <div class="typewriter" id="typewriter"></div>
+        <div class="signature" id="signature">— তোমার কুদ্দুসের বাফ</div>
+      </section>
+
+      <aside>
+        <div class="photo" id="photo">💗</div>
+        <div class="wife-name" id="wifeName">Aruuuuuuuuuuuuu</div>
+        <div class="small">চিঠি দিবসে আমাদের ভালোবাসার গল্প।</div>
+        <div class="btns">
+          <button class="btn pulse" onclick="replay()">আবার শুনতে</button>
+          <button class="btn ghost" onclick="changeName()">নাম পরিবর্তন</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Ami tomare onk valobashi pakhi ❤️❤️❤️❤️❤️</footer>
+
+    <!-- Background music -->
+    <audio controls autoplay loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+      আপনার ব্রাউজার অডিও প্লে করতে পারছে না।
+    </audio>
+  </div>
+
+  <script>
+    const lines = [
+      'আমাদের দুজনের শুরুটা খুব সহজ ছিল না, তবুও আমরা একে অপরের হাত ধরে পথ চলেছি।',
+      'তুমি ছিলে আমার একমাত্র ভরসা, আমি ছিলাম তোমার — আমাদের কারো আর কেউ ছিল না।',
+      'জীবনের প্রতিটি কষ্ট আমরা একসাথে পেরিয়েছি, আর সেই কষ্টই আমাদের ভালোবাসাকে করেছে আরও শক্ত।',
+      'আজ আমি প্রতিশ্রুতি দিচ্ছি — শুধু আজ নয়, আগামী প্রতিটি দিন আমি তোমার হাত ছাড়ব না।',
+      'আমরা একসাথে আমাদের ভবিষ্যত গড়ব, সুখ-দুঃখে পাশে থাকব, যতক্ষণ না জীবন থেমে যায়।',
+      'তুমি আমি — দুজনেই দুজনের জন্য, আর এই সত্যটা কখনো বদলাবে না।'
+    ];
+
+    const el = document.getElementById('typewriter');
+    let li = 0, ch = 0;
+
+    function typeStep(){
+      if(li >= lines.length) return;
+      const current = lines[li];
+      el.innerHTML = current.slice(0, ch) + (ch % 2 ? '|' : '<span style="opacity:.2">|</span>');
+      ch++;
+      if(ch > current.length + 6){
+        li++; ch=0;
+        setTimeout(typeStep, 1200);
+      } else {
+        setTimeout(typeStep, 95 + Math.random()*35);
+      }
+    }
+
+    function start(){ typeStep(); }
+    start();
+
+    function replay(){ el.innerHTML=''; li=0; ch=0; start(); }
+
+    function changeName(){
+      const name = prompt('বউর নাম লিখুন:', 'প্রিয়তমা');
+      if(name){
+        document.getElementById('wifeName').textContent = name;
+        document.getElementById('photo').textContent = name.trim().slice(0,2);
+        document.getElementById('signature').textContent = '— তোমার '+(name.split(' ')[0] ? name.split(' ')[0] : 'নিশান');
+      }
+    }
+
+    // Card subtle lift animation
+    (function(){
+      setTimeout(()=>{
+        document.querySelector('.card').style.transform='translateY(-6px)';
+      },120);
+    })();
+  </script>
+</body>
+</html>
